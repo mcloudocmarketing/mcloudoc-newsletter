@@ -1,206 +1,272 @@
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EEF1F5" style="background-color:#EEF1F5;"><tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" align="center" width="640" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:640px;max-width:100%;margin:0 auto;background-color:#ffffff;border-radius:20px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;color:#1D2939;"><tr><td style="padding:0;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-    <td align="center" bgcolor="#F9FAFB" style="padding:14px 28px;background-color:#F9FAFB;border-bottom:1px solid #EEF1F4;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">
-    <a href="#" style="color:#475467;font-weight:700;font-size:12px;text-decoration:underline;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">[웹으로 보기]</a>
-    <div style="margin:6px 0 0;font-size:11px;color:#98A2B3;line-height:1.5;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">*이미지가 보이지 않거나 다크모드이신 분은 <a href="#" style="color:#98A2B3;font-weight:700;text-decoration:underline;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">[웹으로 보기]</a>를 클릭해주세요.</div>
-    </td>
-  </tr></table>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-    <td align="center" bgcolor="#4361EE" style="padding:40px 32px 44px;text-align:center;background-color:#4361EE;background-image:linear-gradient(135deg,#6C4CF0 0%,#4361EE 55%,#2F89FC 100%);color:#ffffff;">
-    <div style="margin-bottom:22px;"><img src="https://i.postimg.cc/D0ybMC6p/mcloudoc.png" alt="mcloudoc" height="26" style="height:26px;border:0;"></div>
-    <div style="margin-bottom:16px;"><span style="display:inline-block;font-size:13px;font-weight:600;letter-spacing:.02em;padding:6px 16px;border-radius:999px;background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">mcloudoc 12월 소식지</span></div>
-    <h1 style="margin:0;font-size:24px;font-weight:700;line-height:1.4;letter-spacing:-0.01em;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">업무엔 <span style="color:#7CFFCB;">cloudoc과 함께 쓰는 AI</span>,<br>랜섬웨어엔 복구까지 되는 백업<br></h1>
-    </td>
-  </tr></table>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcloudoc 12월 소식지</title>
+<style>
+  @font-face{
+    font-family:"Pretendard Variable";
+    font-weight:45 920;
+    font-style:normal;
+    font-display:swap;
+    src:url("../../AI-Sessions/raw/design_assets/fonts/PretendardVariable.ttf") format("truetype-variations");
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#EEF1F5;}
+  body{ font-family:"Pretendard Variable","Malgun Gothic",sans-serif; color:#1D2939; word-break:keep-all; overflow-wrap:anywhere; }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .newsletter{ max-width:640px; margin:0 auto; background:#FFFFFF; border-radius:20px; overflow:hidden; box-shadow:0 20px 60px rgba(16,24,40,.12); }
+  .web-view-bar{ padding:14px 28px; text-align:center; background:#F9FAFB; border-bottom:1px solid #EEF1F4; }
+  .web-view-bar a{ color:#475467; font-weight:700; font-size:12px; text-decoration:underline; }
+  .web-view-bar .wv-note{ margin:6px 0 0; font-size:11px; color:#98A2B3; line-height:1.5; }
+  .web-view-bar .wv-note a{ font-size:11px; font-weight:700; color:#98A2B3; text-decoration:underline; }
+  .toc{ padding:24px 28px; border-bottom:1px solid #F2F4F7; }
+  .toc-title{ font-size:12px; font-weight:800; letter-spacing:.04em; color:#98A2B3; text-transform:uppercase; margin:0 0 12px; }
+  .toc-list{ list-style:none; margin:0; padding:0; }
+  .toc-list li{ margin-bottom:10px; }
+  .toc-list li:last-child{ margin-bottom:0; }
+  .toc-list a{ display:flex; align-items:center; gap:10px; text-decoration:none; color:#344054; font-size:14px; font-weight:700; }
+  .toc-num{ flex:none; width:22px; height:22px; border-radius:50%; background:#F2F4F7; color:#667085; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .shot-img{ cursor:zoom-in; }
+  .lightbox-overlay{
+    display:none; position:fixed; inset:0; background:rgba(16,24,40,.86); z-index:9999;
+    align-items:center; justify-content:center; padding:24px; cursor:zoom-out;
+  }
+  .lightbox-overlay.open{ display:flex; }
+  .lightbox-overlay img{ max-width:92vw; max-height:92vh; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,.4); }
+  .masthead{ padding:40px 32px 44px; text-align:center; background:#4361EE; background:linear-gradient(135deg,#6C4CF0 0%,#4361EE 55%,#2F89FC 100%); color:#fff; }
+  .masthead img.logo{ height:26px; margin:0 auto 22px; }
+  .masthead .issue{ display:inline-block; font-size:13px; font-weight:600; letter-spacing:.02em; padding:6px 16px; border-radius:999px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.3); margin-bottom:16px; }
+  .masthead h1{ margin:0; font-size:24px; font-weight:700; line-height:1.4; letter-spacing:-0.01em; }
+  .chapter{ padding:36px 28px; border-bottom:1px solid #F2F4F7; }
+  .chapter:last-of-type{ border-bottom:none; }
+  .chip-row{ display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .chip-num{ flex:none; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#fff; }
+  .chip-label{ font-size:12px; font-weight:700; letter-spacing:.03em; padding:6px 12px; border-radius:999px; white-space:nowrap; flex-shrink:0; }
+  .chapter h2{ margin:0 0 12px; font-size:19px; font-weight:700; line-height:1.5; letter-spacing:-0.01em; color:#101828; }
+  .chapter .body-text{ font-size:14px; line-height:1.7; color:#475467; margin:0 0 20px; }
+  .shot{ border:1px dashed #E4E7EC; border-radius:12px; background:#F9FAFB; padding:28px 16px; text-align:center; color:#98A2B3; font-size:13px; margin-bottom:16px; overflow:hidden; }
+  .shot .ph-icon{ font-size:26px; display:block; margin-bottom:8px; }
+  .video-cap{ margin:-8px 0 16px; font-size:12px; color:#667085; text-align:center; }
+  .shot.has-video{ border:none; background:#000; padding:0; }
+  .shot.has-video iframe{ display:block; width:100%; aspect-ratio:16/9; border:0; }
+  .shot.has-video .video-thumb{ position:relative; cursor:pointer; aspect-ratio:16/9; overflow:hidden; }
+  .shot.has-video .video-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .shot.has-video .play-btn{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:64px; height:64px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff;
+    font-size:22px; display:flex; align-items:center; justify-content:center; padding-left:4px;
+  }
+  .cta-btn{ display:block; text-align:center; text-decoration:none; font-size:14px; font-weight:700; background:#fff; padding:11px 20px; border-radius:10px; margin-top:8px; border:2px solid transparent; }
+  .cta-btn + .cta-btn{ margin-top:10px; }
+  .checklist{ list-style:none; margin:0 0 20px; padding:0; }
+  .checklist li{ display:flex; gap:10px; font-size:14px; line-height:1.6; color:#344054; margin-bottom:10px; }
+  .checklist li:last-child{ margin-bottom:0; }
+  .checklist .mark{ flex:none; width:18px; height:18px; margin-top:2px; border-radius:50%; color:#fff; font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .banners{ padding:8px 28px 32px; }
+  .banner-link{ display:block; margin-bottom:14px; }
+  .banner-link:last-child{ margin-bottom:0; }
+  .banner-link img{ width:100%; border-radius:12px; display:block; }
+  .banner-placeholder{ border:1px dashed #E4E7EC; border-radius:12px; background:#F9FAFB; padding:32px 16px; text-align:center; color:#98A2B3; font-size:13px; margin-bottom:14px; }
+  .banner-placeholder .ph-icon{ font-size:26px; display:block; margin-bottom:8px; }
+  .banner-placeholder:last-child{ margin-bottom:0; }
+</style>
+</head>
+<body>
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="left" style="padding:24px 28px;border-bottom:1px solid #F2F4F7;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">
-    <div style="font-size:12px;font-weight:800;letter-spacing:.04em;color:#98A2B3;text-transform:uppercase;margin:0 0 12px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">이번 호 목차</div>
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-      <td style="width:22px;padding:0 10px 10px 0;"><div style="width:22px;height:22px;border-radius:50%;background-color:#F2F4F7;text-align:center;line-height:22px;color:#667085;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">01</div></td>
-      <td style="padding:0 0 10px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="#chapter-1" style="text-decoration:none;color:#344054;font-size:14px;font-weight:700;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">이 파일, AI에 올려도 될까요? — cloudoc과 함께 쓰는 제품</a></td>
-    </tr><tr>
-      <td style="width:22px;padding:0 10px 10px 0;"><div style="width:22px;height:22px;border-radius:50%;background-color:#F2F4F7;text-align:center;line-height:22px;color:#667085;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">02</div></td>
-      <td style="padding:0 0 10px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="#chapter-2" style="text-decoration:none;color:#344054;font-size:14px;font-weight:700;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">쓰던 AI에 cloudoc을 연결하세요 — 클라우독 커넥터(MCP)</a></td>
-    </tr><tr>
-      <td style="width:22px;padding:0 10px 10px 0;"><div style="width:22px;height:22px;border-radius:50%;background-color:#F2F4F7;text-align:center;line-height:22px;color:#667085;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">03</div></td>
-      <td style="padding:0 0 10px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="#chapter-3" style="text-decoration:none;color:#344054;font-size:14px;font-weight:700;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">파일명이 아니라 보안등급으로 — AI가 문서를 읽고 등급을 붙입니다</a></td>
-    </tr><tr>
-      <td style="width:22px;padding:0 10px 10px 0;"><div style="width:22px;height:22px;border-radius:50%;background-color:#F2F4F7;text-align:center;line-height:22px;color:#667085;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">04</div></td>
-      <td style="padding:0 0 10px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="#chapter-4" style="text-decoration:none;color:#344054;font-size:14px;font-weight:700;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">단어 하나도, 문맥까지도 — 질문 한 번에 찾는 하이브리드 검색</a></td>
-    </tr><tr>
-      <td style="width:22px;padding:0 10px 10px 0;"><div style="width:22px;height:22px;border-radius:50%;background-color:#F2F4F7;text-align:center;line-height:22px;color:#667085;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">05</div></td>
-      <td style="padding:0 0 10px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="#chapter-5" style="text-decoration:none;color:#344054;font-size:14px;font-weight:700;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">목표만 말하면 결과물까지 — Agentic AI 워크스페이스 Deep cowork</a></td>
-    </tr><tr>
-      <td style="width:22px;padding:0 10px 10px 0;"><div style="width:22px;height:22px;border-radius:50%;background-color:#F2F4F7;text-align:center;line-height:22px;color:#667085;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">06</div></td>
-      <td style="padding:0 0 10px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="#chapter-6" style="text-decoration:none;color:#344054;font-size:14px;font-weight:700;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">랜섬웨어는 백업부터 노립니다 — 복구까지 되는 백업을 준비하세요</a></td>
-    </tr></table>
-  </td></tr></table>
+<div class="newsletter">
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="chapter-1"><tr><td align="left" style="padding:36px 28px;border-bottom:1px solid #F2F4F7;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:18px;"><tr>
-      <td style="width:30px;"><div style="width:30px;height:30px;border-radius:50%;background-color:#25C6CB;text-align:center;line-height:30px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:13px;font-weight:800;">01</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td bgcolor="#E0F7F8" style="border-radius:999px;background-color:#E0F7F8;color:#1A8A8D;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.03em;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><img src="https://i.postimg.cc/D0ybMC6p/mcloudoc.png" alt="logo" height="18" style="height:18px;display:block;"></td>
-    </tr></table>
-    <h2 style="margin:0 0 12px;font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-0.01em;color:#101828;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">이 파일, AI에 올려도 될까요? — cloudoc과 함께 쓰는 제품</h2>
-    <p style="font-size:14px;line-height:1.7;color:#475467;margin:0 0 20px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">흩어진 문서를 한곳에, 회사 정책대로 모으는 초격차AI 문서중앙화 cloudoc. <br>그리고 cloudoc과 함께 쓰는 제품 4가지를 소개합니다.</p>
+  <div class="masthead">
+    <img class="logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxzdmcgaWQ9IkxheWVyXzIiIGRhdGEtbmFtZT0iTGF5ZXIgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgODAwIDE5MiI+CiAgPGRlZnM+CiAgICAKICA8L2RlZnM+CiAgPGcgaWQ9IkxheWVyXzEtMiIgZGF0YS1uYW1lPSJMYXllciAxIj4KICAgIDxnPgogICAgICA8Zz4KICAgICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjc3LDc2Ljk2YzMuMTktMS44Nyw2LjkyLTIuODIsMTEuMDgtMi44MiwzLjU3LDAsNi45LjY1LDkuOSwxLjkyLDIuOTgsMS4yNyw1LjU3LDMuMTksNy43LDUuNzJsLjU3LjY3LDEyLjU0LTEyLjcxLS40Ny0uNTZjLTMuNjUtNC4yOS04LjE0LTcuNjQtMTMuMzUtOS45NS01LjItMi4zMS0xMC44OC0zLjQ3LTE2Ljg4LTMuNDctNy42MSwwLTE0LjU5LDEuNzktMjAuNzUsNS4zMy02LjE2LDMuNTQtMTEuMDksOC40LTE0LjYzLDE0LjQ3LTMuNTQsNi4wNi01LjM0LDEyLjk5LTUuMzQsMjAuNnMxLjc5LDE0LjQsNS4zNCwyMC41MmMzLjU0LDYuMTIsOC40NiwxMS4wMSwxNC42MywxNC41NSw2LjE3LDMuNTQsMTMuMTUsNS4zMywyMC43NSw1LjMzLDUuOTksMCwxMS42Ny0xLjE3LDE2Ljg4LTMuNDgsNS4yMS0yLjMxLDkuNy01LjY2LDEzLjM1LTkuOTVsLjQ3LS41Ni0xMi41NC0xMi43MS0uNTYuNjdjLTIuMTIsMi41My00LjcxLDQuNDUtNy43LDUuNzItMywxLjI3LTYuMzMsMS45Mi05LjksMS45Mi00LjE3LDAtNy45LS45NS0xMS4wOC0yLjgyLTMuMTktMS44Ny01LjctNC40OC03LjQ2LTcuNzctMS43OC0zLjI5LTIuNjgtNy4xNC0yLjY4LTExLjQycy45LTguMjUsMi42Ny0xMS41YzEuNzctMy4yMyw0LjI4LTUuODIsNy40Ni03LjY5WiI+PC9wYXRoPgogICAgICAgIDxyZWN0IGZpbGw9IiNmZmYiIHg9IjMzMS45NSIgeT0iMzAuNTIiIHdpZHRoPSIxOS4wMiIgaGVpZ2h0PSIxMDQuNDUiPjwvcmVjdD4KICAgICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNNDI3LjU2LDYxLjA4Yy02LjExLTMuNTQtMTMuMDctNS4zMy0yMC42OC01LjMzcy0xNC40LDEuODItMjAuNTIsNS40MmMtNi4xMSwzLjU5LTExLjAzLDguNDYtMTQuNjIsMTQuNDYtMy42LDYuMDEtNS40MiwxMi44Ni01LjQyLDIwLjM3czEuODIsMTQuNDEsNS40MiwyMC41MmMzLjU5LDYuMTEsOC41MSwxMS4wMywxNC42MiwxNC42Miw2LjExLDMuNTksMTMuMDIsNS40MiwyMC41Miw1LjQyczE0LjU3LTEuODIsMjAuNjgtNS40MmM2LjExLTMuNTksMTEuMDMtOC41MSwxNC42Mi0xNC42MiwzLjU5LTYuMTIsNS40Mi0xMy4wMiw1LjQyLTIwLjUycy0xLjgyLTE0LjM4LTUuNDItMjAuNDVjLTMuNi02LjA2LTguNTItMTAuOTItMTQuNjItMTQuNDZaTTQxNy45NiwxMTUuMzRjLTMuMTgsMS44Ny02LjkxLDIuODItMTEuMDgsMi44MnMtNy43NC0uOTUtMTAuOTItMi44MmMtMy4xOC0xLjg3LTUuNjktNC41MS03LjQ2LTcuODQtMS43OC0zLjM1LTIuNjgtNy4yMi0yLjY4LTExLjVzLjktOC4wOSwyLjY3LTExLjM0YzEuNzctMy4yMyw0LjI4LTUuODIsNy40Ny03LjY5LDMuMTktMS44Nyw2Ljg2LTIuODIsMTAuOTItMi44MnM3Ljg2Ljk1LDEwLjk5LDIuODJjMy4xNCwxLjg4LDUuNjUsNC40Nyw3LjQ3LDcuNywxLjgyLDMuMjUsMi43NSw3LjA2LDIuNzUsMTEuMzNzLS45LDguMTUtMi42OCwxMS41Yy0xLjc3LDMuMzQtNC4yOCw1Ljk4LTcuNDYsNy44NFoiPjwvcGF0aD4KICAgICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNNTA5LjgzLDEwMS41M2MwLDUuMzctMS4yOSw5LjUzLTMuODQsMTIuMzgtMi41MiwyLjgyLTYuMjQsNC4yNS0xMS4wNSw0LjI1LTMuMTIsMC01LjgzLS42Ni04LjA3LTEuOTUtMi4yMi0xLjI4LTMuOTMtMy4xNi01LjA2LTUuNTktMS4xNi0yLjQ3LTEuNzUtNS41Mi0xLjc1LTkuMDl2LTQ0LjJoLTE5LjAydjQ0Ljk5YzAsNi42NiwxLjQ1LDEyLjYyLDQuMywxNy43MywyLjg1LDUuMTIsNi45LDkuMTksMTIuMDMsMTIuMTEsNS4xMSwyLjkxLDExLjAzLDQuMzgsMTcuNTgsNC4zOHMxMi41OS0xLjQ1LDE3LjY2LTQuM2M1LjA3LTIuODYsOS4wOS02LjksMTEuOTUtMTIuMDMsMi44NS01LjExLDQuMy0xMS4xMyw0LjMtMTcuODl2LTQ0Ljk5aC0xOS4wMnY0NC4yWiI+PC9wYXRoPgogICAgICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik02MDIuNSw2NC41N2MtMS45NS0xLjk1LTQuMTgtMy42My02LjY1LTUtNC41OS0yLjU0LTkuOTItMy44Mi0xNS44My0zLjgyLTYuOTksMC0xMy4zOSwxLjgzLTE5LjA0LDUuNDMtNS42MywzLjYtMTAuMTUsOC40OS0xMy40MiwxNC41NS0zLjI3LDYuMDUtNC45MywxMi45OC00LjkzLDIwLjU4czEuNjYsMTQuMzcsNC45MywyMC40MmMzLjI3LDYuMDYsNy43OSwxMC45MywxMy40MiwxNC40Nyw1LjY1LDMuNTUsMTIuMDUsNS4zNSwxOS4wNCw1LjM1LDUuOTEsMCwxMS4yNi0xLjI5LDE1LjkxLTMuODIsMi40NS0xLjM0LDQuNjYtMi45OCw2LjU4LTQuODh2Ny4xMWgxOS4wMlYzMC41MmgtMTkuMDJ2MzQuMDVaTTU5My43NywxMTUuNjZjLTMuMDgsMS44Ny02Ljc1LDIuODEtMTAuOTEsMi44MXMtNy42OC0uOTUtMTAuNzUtMi44MWMtMy4wOC0xLjg3LTUuNTQtNC41MS03LjMxLTcuODUtMS43OC0zLjM1LTIuNjgtNy4yNy0yLjY4LTExLjY2cy45LTguMzEsMi42OC0xMS42NmMxLjc3LTMuMzQsNC4yMy01Ljk4LDcuMzEtNy44NSwzLjA4LTEuODcsNi43LTIuODEsMTAuNzUtMi44MXM3LjgzLjk1LDEwLjkxLDIuODFjMy4wOCwxLjg3LDUuNTEsNC41LDcuMjMsNy44NCwxLjczLDMuMzYsMi42LDcuMjgsMi42LDExLjY3cy0uODgsOC4zMi0yLjYsMTEuNjdjLTEuNzIsMy4zNC00LjE1LDUuOTgtNy4yMyw3Ljg0aDBaIj48L3BhdGg+CiAgICAgICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTY5OC4xLDYxLjA4Yy02LjExLTMuNTQtMTMuMDctNS4zMy0yMC42OC01LjMzcy0xNC40MSwxLjgyLTIwLjUyLDUuNDJjLTYuMTEsMy41OS0xMS4wMyw4LjQ2LTE0LjYyLDE0LjQ2LTMuNiw2LjAxLTUuNDIsMTIuODYtNS40MiwyMC4zN3MxLjgyLDE0LjQxLDUuNDIsMjAuNTJjMy41OSw2LjExLDguNTEsMTEuMDMsMTQuNjIsMTQuNjIsNi4xMSwzLjU5LDEzLjAyLDUuNDIsMjAuNTIsNS40MnMxNC41Ny0xLjgyLDIwLjY4LTUuNDJjNi4xMS0zLjU5LDExLjAyLTguNTEsMTQuNjItMTQuNjIsMy41OS02LjEyLDUuNDItMTMuMDIsNS40Mi0yMC41MnMtMS44Mi0xNC4zOC01LjQyLTIwLjQ1Yy0zLjYtNi4wNi04LjUxLTEwLjkyLTE0LjYyLTE0LjQ2Wk02ODguNSwxMTUuMzRjLTMuMTgsMS44Ny02LjkxLDIuODItMTEuMDgsMi44MnMtNy43NC0uOTUtMTAuOTItMi44MmMtMy4xOC0xLjg3LTUuNjktNC41MS03LjQ2LTcuODQtMS43OC0zLjM1LTIuNjgtNy4yMi0yLjY4LTExLjVzLjktOC4wOSwyLjY3LTExLjM0YzEuNzYtMy4yMyw0LjI4LTUuODIsNy40Ni03LjY5LDMuMTktMS44Nyw2Ljg2LTIuODIsMTAuOTItMi44MnM3Ljg2Ljk1LDEwLjk5LDIuODJjMy4xNCwxLjg4LDUuNjUsNC40Nyw3LjQ3LDcuNywxLjgyLDMuMjQsMi43NSw3LjA2LDIuNzUsMTEuMzNzLS45LDguMTUtMi42OCwxMS41MWMtMS43NywzLjM0LTQuMjgsNS45OC03LjQ2LDcuODRaIj48L3BhdGg+CiAgICAgICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTc4Ni45LDExMC41MmMtMi4xMywyLjUzLTQuNzIsNC40NS03LjcsNS43MmgwYy0zLDEuMjctNi4zMywxLjkyLTkuOSwxLjkyLTQuMTcsMC03Ljg5LS45NS0xMS4wOC0yLjgyLTMuMTktMS44Ny01LjctNC40OC03LjQ2LTcuNzctMS43OC0zLjMtMi42OC03LjE0LTIuNjgtMTEuNDJzLjktOC4yNSwyLjY3LTExLjVjMS43Ny0zLjIzLDQuMjgtNS44Miw3LjQ3LTcuNjksMy4xOS0xLjg3LDYuOTItMi44MiwxMS4wOC0yLjgyLDMuNTcsMCw2LjkuNjUsOS45LDEuOTIsMi45OCwxLjI3LDUuNTcsMy4xOSw3LjcsNS43MmwuNTcuNjcsMTIuNTQtMTIuNzEtLjQ4LS41NmMtMy42NS00LjMtOC4xNS03LjY0LTEzLjM1LTkuOTUtNS4yLTIuMzEtMTAuODgtMy40Ny0xNi44OC0zLjQ3LTcuNjEsMC0xNC41OSwxLjc5LTIwLjc1LDUuMzMtNi4xNiwzLjU0LTExLjA5LDguNC0xNC42MywxNC40Ny0zLjU0LDYuMDYtNS4zNCwxMi45OS01LjM0LDIwLjZzMS43OSwxNC40LDUuMzMsMjAuNTJjMy41NCw2LjEyLDguNDYsMTEuMDEsMTQuNjMsMTQuNTUsNi4xNywzLjU0LDEzLjE1LDUuMzMsMjAuNzUsNS4zMyw1Ljk5LDAsMTEuNjctMS4xNywxNi44OC0zLjQ4LDUuMjEtMi4zMSw5LjctNS42NiwxMy4zNS05Ljk1bC40OC0uNTYtMTIuNTQtMTIuNzEtLjU2LjY3WiI+PC9wYXRoPgogICAgICA8L2c+CiAgICAgIDxnPgogICAgICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNTYuOTgsMTM2Ljk2Yy0xLjc1LDAtMy4xOCwxLjQzLTMuMTgsMy4xOHMxLjQzLDMuMTgsMy4xOCwzLjE4LDMuMTgtMS40MywzLjE4LTMuMTgtMS40My0zLjE4LTMuMTgtMy4xOFoiPjwvcGF0aD4KICAgICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTc0LDE0OS42Yy0xLjc1LDAtMy4xOCwxLjQzLTMuMTgsMy4xOHMxLjQzLDMuMTgsMy4xOCwzLjE4LDMuMTgtMS40MywzLjE4LTMuMTgtMS40My0zLjE4LTMuMTgtMy4xOFoiPjwvcGF0aD4KICAgICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTcxLjI0LDUxLjgzYzAsMS43NiwxLjQzLDMuMTgsMy4xOCwzLjE4czMuMTgtMS40MywzLjE4LTMuMTgtMS40My0zLjE4LTMuMTgtMy4xOC0zLjE4LDEuNDMtMy4xOCwzLjE4WiI+PC9wYXRoPgogICAgICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik05My4zNywzNS41NmMwLDEuNzYsMS40MywzLjE4LDMuMTgsMy4xOHMzLjE4LTEuNDMsMy4xOC0zLjE4LTEuNDMtMy4xOC0zLjE4LTMuMTgtMy4xOCwxLjQzLTMuMTgsMy4xOFoiPjwvcGF0aD4KICAgICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMzYuNSw1MS40NWMwLTEuNzUtMS40My0zLjE4LTMuMTgtMy4xOHMtMy4xOCwxLjQzLTMuMTgsMy4xOCwxLjQzLDMuMTgsMy4xOCwzLjE4LDMuMTgtMS40MywzLjE4LTMuMThaIj48L3BhdGg+CiAgICAgICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMxLjM1LDk1LjY0YzAsMS43NSwxLjQzLDMuMTgsMy4xOCwzLjE4czMuMTgtMS40MywzLjE4LTMuMTgtMS40My0zLjE4LTMuMTgtMy4xOC0zLjE4LDEuNDMtMy4xOCwzLjE4WiI+PC9wYXRoPgogICAgICAgIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik03MS4xOSwxMzEuMDRjMCwxLjc1LDEuNDMsMy4xOCwzLjE4LDMuMThzMy4xOC0xLjQzLDMuMTgtMy4xOC0xLjQzLTMuMTgtMy4xOC0zLjE4LTMuMTgsMS40My0zLjE4LDMuMThaIj48L3BhdGg+CiAgICAgICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE3OS45MiwxMjAuODRjMCwxLjc1LDEuNDMsMy4xOCwzLjE4LDMuMThzMy4xOC0xLjQzLDMuMTgtMy4xOC0xLjQzLTMuMTgtMy4xOC0zLjE4LTMuMTgsMS40My0zLjE4LDMuMThaIj48L3BhdGg+CiAgICAgICAgPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTcyLjc3LDIzLjMzYzEuNzUsMCwzLjE4LTEuNDMsMy4xOC0zLjE4cy0xLjQzLTMuMTgtMy4xOC0zLjE4LTMuMTgsMS40My0zLjE4LDMuMTgsMS40MywzLjE4LDMuMTgsMy4xOFoiPjwvcGF0aD4KICAgICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTI2LjU4LDEyNS42YzAtMS43NS0xLjQzLTMuMTgtMy4xOC0zLjE4cy0zLjE4LDEuNDMtMy4xOCwzLjE4LDEuNDMsMy4xOCwzLjE4LDMuMTgsMy4xOC0xLjQzLDMuMTgtMy4xOFoiPjwvcGF0aD4KICAgICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjE2LjY5LDkxLjM4Yy0uNDMtLjUyLS43Ni0xLjEtMS4wMi0xLjcxaC0zMC4zMXYyMy44M2MzLjE0Ljk3LDUuNDQsMy44Nyw1LjQ0LDcuMzMsMCw0LjI1LTMuNDUsNy43LTcuNjksNy43cy03LjY5LTMuNDYtNy42OS03LjdjMC0zLjQ2LDIuMy02LjM1LDUuNDQtNy4zM3YtMjMuODNoLTIzLjU5bC0zLjM1LDguNDZoMTAuMjJjNy4yMSwwLDEwLjgyLDIuNjEsMTAuODIsNy44MywwLDMuNTgtMS4yOCw2LjM2LTMuODIsOC4zNi0yLjU1LDEuOTktNi4wOCwyLjk5LTEwLjYxLDIuOTloLTE3LjQ0Yy0zLjc4LDAtNi44NC0xLjAyLTkuMTktMy4wOC0yLjM1LTIuMDUtMy41Mi00Ljc1LTMuNTItOC4wOSwwLTIuMjkuNzctNS4zOSwyLjMyLTkuMzJsOC4wNy0yMC4xNGMuNDYtMS4xNy42OS0yLjI2LjY5LTMuMjUsMC0zLjgxLTEuODktNS43Mi01LjY3LTUuNzItMi45MiwwLTUuODEsMS4zNS04LjY3LDQuMDUtMi44NiwyLjctNS4xNSw2LjI4LTYuODcsMTAuNzNsLTkuNjIsMjQuMjdjLTIuNzYsNi44OC02LjYxLDEwLjc0LTExLjU2LDExLjZ2NDMuNzVjMCwuMzMtLjA3LjY0LS4yLjkzLDIuMTguMiw0LjI0LjMzLDYuMTcuMzd2LTIxLjQ5YzAtLjYuMjQtMS4xNy42Ni0xLjZsMTEtMTEuMDJjLS42MS0xLjEtLjk5LTIuMzUtLjk5LTMuNywwLTQuMjUsMy40NS03LjcsNy42OS03LjdzNy42OSwzLjQ2LDcuNjksNy43LTMuNDUsNy43MS03LjY5LDcuNzFjLTEuMjUsMC0yLjQxLS4zMy0zLjQ2LS44NmwtMTAuNCwxMC40MXYyMC41YzIyLjUzLS45NCwyNS41LTEzLjEsMjUuNjctMTMuODctLjM0LDEuNjQtMTEuMDYsNTQuOTgsMTcuNywzOS44LjU5LS4zMSwxLjItLjczLDEuODItMS4xOHYtNDAuNjRjLTMuMTQtLjk3LTUuNDMtMy44Ny01LjQzLTcuMzMsMC00LjI1LDMuNDUtNy43MSw3LjY5LTcuNzFzNy42OSwzLjQ2LDcuNjksNy43MWMwLDMuNDYtMi4zLDYuMzUtNS40NCw3LjMzdjM2LjNjMS4zNS0xLjYxLDIuNTMtMy4zLDMuMzEtNC43OSwxLjI3LTIuNDMsNC40MS01LjU3LDkuMTktOS40MXYtOS40NmMtMy4xNC0uOTctNS40NC0zLjg3LTUuNDQtNy4zMywwLTQuMjUsMy40NS03LjcsNy42OS03LjdzNy42OSwzLjQ2LDcuNjksNy43YzAsMy40Ni0yLjMsNi4zNS01LjQ0LDcuMzN2NS45OGMzLjc2LTIuNzksOC4xOS01Ljg5LDEzLjI2LTkuMyw5Ljc5LTYuNTgsMTUuNjktMTAuMjcsMTkuMi0xMi4zNCwzLjk4LTIuMzQsNy4yNi01LjczLDkuNDItOS44MSw1LjE1LTkuNzQsMTEuMzItMjcuNjgtMS40NS00My4yNloiPjwvcGF0aD4KICAgICAgICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNOTQuNTUsMTMzLjNoLTEyLjg2Yy0uOTcsMy4xNC0zLjg2LDUuNDQtNy4zMiw1LjQ0LTQuMjQsMC03LjY5LTMuNDYtNy42OS03LjdzMy40NS03LjcxLDcuNjktNy43MWMzLjQ1LDAsNi4zNCwyLjMsNy4zMiw1LjQ0aDEyLjg2di0xMC41N2MtMS4zNy0uMzYtMi42MS0xLjAyLTMuNjktMi4wNS0xLjY2LTEuNTgtMi40OS0zLjQ2LTIuNDktNS42MywwLTEuNy40My0zLjY5LDEuMjktNS45OGwuOTQtMi4zNyw5LjcxLTI0LjU0Yy44Ni0yLjE3LDEuMjktMy44NywxLjI5LTUuMXMtLjU3LTIuNDItMS43Mi0zLjM5Yy0xLjE1LS45Ny0yLjQ5LTEuNDUtNC4wNC0xLjQ1LTYuMTgsMC0xMS4wOCw0LjU3LTE0LjY5LDEzLjcybC0xMC4wNSwyNS4yNGMtMy4xNSw3LjkyLTcuNywxMS44Ny0xMy42NiwxMS44Ny0yLjM1LDAtNC4zNy0uNzgtNi4wNi0yLjMzLTEuNjktMS41NS0yLjUzLTMuNDQtMi41My01LjY3LDAtMS43Ni40My0zLjc1LDEuMjktNS45OGwuOTQtMi4zNyw4Ljk3LTIyLjYyaC0yMy40djguNzFjMy4yLjk0LDUuNTUsMy44Niw1LjU1LDcuMzYsMCw0LjI1LTMuNDUsNy43LTcuNjksNy43cy03LjY5LTMuNDYtNy42OS03LjdjMC0zLjQxLDIuMjQtNi4yOCw1LjMyLTcuMjl2LTExLjA1YzAtMS4yNSwxLjAxLTIuMjYsMi4yNi0yLjI2aDI3LjQ1bDYuMzMtMTUuOTZjMi40LTYuMDQsNi4wMS05LjA2LDEwLjgyLTkuMDZzOC4wNywyLjQxLDkuMjgsNy4yMWMzLjg5LTMuNCw3LjA2LTUuNjYsOS40OS02Ljc3LDIuNDMtMS4xMSw1LjQyLTEuNjcsOC45OC0xLjY3LDcuNjcsMCwxMy40MywzLjQzLDE3LjI2LDEwLjI5LDYuNDEtNi44NiwxMy42My0xMC4yOSwyMS42NC0xMC4yOSw1LjUsMCwxMC4wOSwxLjYzLDEzLjc5LDQuODgsMy42OSwzLjI1LDUuNTQsNy4yNiw1LjU0LDEyLDAsMi45OS0uNjMsNi4wNy0xLjg5LDkuMjNsLTQuMDUsMTAuMjRoNTYuMzRjLjA1LS4xOC4xLS4zNy4xNy0uNTUsMi4zNy02LjE0LDQuMTktMTkuMTMtMTUuMDgtMzAuNTJoLTE4Ljc0Yy0uOTcsMy4xNC0zLjg2LDUuNDQtNy4zMiw1LjQ0LTQuMjQsMC03LjY5LTMuNDYtNy42OS03LjcxczMuNDUtNy43LDcuNjktNy43YzMuNDUsMCw2LjM0LDIuMyw3LjMyLDUuNDRoMTQuNDdjLTQuMzYtOS4wNS0yMC45LTM2LjM0LTU5LjIxLTI5LjY0djIwLjUxYzAsMS4yNS0xLjAxLDIuMjYtMi4yNiwyLjI2cy0yLjI2LTEuMDEtMi4yNi0yLjI2di0yMS40OWMtMS44My0xLjQyLTQuOTgtMy43NC05LjEzLTYuMjd2MjIuODhjMCwxLjI1LTEuMDEsMi4yNi0yLjI2LDIuMjZoLTE3LjI0Yy0uOTcsMy4xNC0zLjg2LDUuNDQtNy4zMiw1LjQ0LTQuMjQsMC03LjY5LTMuNDYtNy42OS03LjcxczMuNDUtNy43LDcuNjktNy43YzMuNDUsMCw2LjM0LDIuMyw3LjMyLDUuNDRoMTQuOThWMTAuMDZDOTguMDgtMS4yNiw2MC43NC0xMi4zNSwzNC4yNiwzMi41N2gyMy42bDguMzktOC40Yy0uNzItMS4xOC0xLjE2LTIuNTUtMS4xNi00LjAzLDAtNC4yNSwzLjQ1LTcuNyw3LjY5LTcuN3M3LjY5LDMuNDYsNy42OSw3LjctMy40NSw3LjcxLTcuNjksNy43MWMtMS4xMiwwLTIuMTgtLjI1LTMuMTMtLjY4bC05LjI1LDkuMjZjLS40Mi40Mi0xLC42Ni0xLjYuNjZIMjUuMzdjLTUuMjYsMi4wNC0xMi4yNCw1Ljc0LTE3LjUzLDEyLjA5aDE4LjE3Yy45Ny0zLjE0LDMuODYtNS40NCw3LjMyLTUuNDQsNC4yNCwwLDcuNjksMy40Niw3LjY5LDcuN3MtMy40NSw3LjcxLTcuNjksNy43MWMtMy40NSwwLTYuMzQtMi4zLTcuMzItNS40NEg0LjY4Yy0xLjQyLDIuNDUtMi41OCw1LjIxLTMuMzYsOC4zaDU1Ljg3YzEuMjUsMCwyLjI2LDEuMDEsMi4yNiwyLjI2cy0xLjAxLDIuMjYtMi4yNiwyLjI2SC43MmMtLjA4LDAtLjE2LS4wMi0uMjUtLjAyLS4xLjc5LS4xNywxLjYtLjIyLDIuNDIsMCwwLTcuMiw2Mi4xLDU2LjI5LDUzLDAsMC01LjA2LDMzLjc2LDM1LjA2LDQwLjE3LDEuMDMuMTYsMi4wMS4zLDIuOTkuNDMtLjAzLS4xNC0uMDQtLjI4LS4wNC0uNDN2LTI4LjgxWiI+PC9wYXRoPgogICAgICA8L2c+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=" alt="mcloudoc">
+    <span class="issue">mcloudoc 12월 소식지</span>
+    <h1>업무엔 <span style="color:#7CFFCB;">cloudoc과 함께 쓰는 AI</span>,<br>랜섬웨어엔 복구까지 되는 백업<br></h1>
+  </div>
 
-    <div style="border-radius:12px;overflow:hidden;background-color:#000;margin-bottom:8px;"><a href="https://www.youtube.com/watch?v=buN7ddCcRqM" style="display:block;text-decoration:none;"><img src="https://img.youtube.com/vi/buN7ddCcRqM/hqdefault.jpg" alt="스크린샷 삽입 자리" width="584" style="width:100%;max-width:584px;display:block;"></a></div><p style="margin:0 0 16px;font-size:12px;color:#667085;text-align:center;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">▶ 클릭하면 영상이 새 창에서 재생됩니다</p>
+  <div class="toc">
+    <div class="toc-title">이번 호 목차</div>
+    <ol class="toc-list">
+      <li><a href="#chapter-1"><span class="toc-num">01</span>이 파일, AI에 올려도 될까요? — cloudoc과 함께 쓰는 제품</a></li>
+      <li><a href="#chapter-2"><span class="toc-num">02</span>쓰던 AI에 cloudoc을 연결하세요 — 클라우독 커넥터(MCP)</a></li>
+      <li><a href="#chapter-3"><span class="toc-num">03</span>파일명이 아니라 보안등급으로 — AI가 문서를 읽고 등급을 붙입니다</a></li>
+      <li><a href="#chapter-4"><span class="toc-num">04</span>단어 하나도, 문맥까지도 — 질문 한 번에 찾는 하이브리드 검색</a></li>
+      <li><a href="#chapter-5"><span class="toc-num">05</span>목표만 말하면 결과물까지 — Agentic AI 워크스페이스 Deep cowork</a></li>
+      <li><a href="#chapter-6"><span class="toc-num">06</span>랜섬웨어는 백업부터 노립니다 — 복구까지 되는 백업을 준비하세요</a></li>
+    </ol>
+  </div>
 
+  <div class="chapter" id="chapter-1">
+    <div class="chip-row">
+      <span class="chip-num" style="background:#25C6CB;">01</span>
+      <span class="chip-label" style="background:#E0F7F8;color:#1A8A8D;"><img src="https://i.postimg.cc/D0ybMC6p/mcloudoc.png" alt="mcloudoc" style="height:18px;vertical-align:middle;"></span>
+    </div>
+    <h2>이 파일, AI에 올려도 될까요? — cloudoc과 함께 쓰는 제품</h2>
+    <p class="body-text">흩어진 문서를 한곳에, 회사 정책대로 모으는 초격차AI 문서중앙화 cloudoc. <br>그리고 cloudoc과 함께 쓰는 제품 4가지를 소개합니다.</p>
 
+    <div class="shot has-video"><div class="video-thumb" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/buN7ddCcRqM?autoplay=1&amp;rel=0&quot; title=&quot;스크린샷 삽입 자리&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen></iframe>'">
+      <img src="https://img.youtube.com/vi/buN7ddCcRqM/hqdefault.jpg" alt="스크린샷 삽입 자리">
+      <span class="play-btn">▶</span>
+    </div></div>
 
-  </td></tr></table>
+  </div>
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="chapter-2"><tr><td align="left" style="padding:36px 28px;border-bottom:1px solid #F2F4F7;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:18px;"><tr>
-      <td style="width:30px;"><div style="width:30px;height:30px;border-radius:50%;background-color:#25C6CB;text-align:center;line-height:30px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:13px;font-weight:800;">02</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td bgcolor="#E0F7F8" style="border-radius:999px;background-color:#E0F7F8;color:#1A8A8D;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.03em;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><img src="https://i.postimg.cc/y6f2x7Rk/cloudoc.png" alt="logo" height="18" style="height:18px;display:block;"></td>
-    </tr></table>
-    <h2 style="margin:0 0 12px;font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-0.01em;color:#101828;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">쓰던 AI에 cloudoc을 연결하세요 — 클라우독 커넥터(MCP)</h2>
-    <p style="font-size:14px;line-height:1.7;color:#475467;margin:0 0 20px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">Claude 같은 AI 도구에 cloudoc을 연결하면, 문서를 밖으로 꺼내지 않고 AI가 내 권한 그대로 cloudoc 안에서 일합니다.</p>
+  <div class="chapter" id="chapter-2">
+    <div class="chip-row">
+      <span class="chip-num" style="background:#25C6CB;">02</span>
+      <span class="chip-label" style="background:#E0F7F8;color:#1A8A8D;"><img src="https://i.postimg.cc/y6f2x7Rk/cloudoc.png" alt="cloudoc" style="height:18px;vertical-align:middle;"></span>
+    </div>
+    <h2>쓰던 AI에 cloudoc을 연결하세요 — 클라우독 커넥터(MCP)</h2>
+    <p class="body-text">Claude 같은 AI 도구에 cloudoc을 연결하면, 문서를 밖으로 꺼내지 않고 AI가 내 권한 그대로 cloudoc 안에서 일합니다.</p>
 
-    <div style="border-radius:12px;overflow:hidden;background-color:#000;margin-bottom:8px;"><a href="https://www.youtube.com/watch?v=5uRlIWW_g5k" style="display:block;text-decoration:none;"><img src="https://img.youtube.com/vi/5uRlIWW_g5k/hqdefault.jpg" alt="컨셉영상" width="584" style="width:100%;max-width:584px;display:block;"></a></div><p style="margin:0 0 16px;font-size:12px;color:#667085;text-align:center;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">▶ 컨셉영상 — 클릭하면 영상이 새 창에서 재생됩니다</p>
-    <div style="border-radius:12px;overflow:hidden;background-color:#000;margin-bottom:8px;"><a href="https://www.youtube.com/watch?v=xbkk2PbGYz8" style="display:block;text-decoration:none;"><img src="https://img.youtube.com/vi/xbkk2PbGYz8/hqdefault.jpg" alt="시연영상" width="584" style="width:100%;max-width:584px;display:block;"></a></div><p style="margin:0 0 16px;font-size:12px;color:#667085;text-align:center;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">▶ 시연영상 — 클릭하면 영상이 새 창에서 재생됩니다</p>
+    <div class="shot has-video"><div class="video-thumb" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/5uRlIWW_g5k?autoplay=1&amp;rel=0&quot; title=&quot;컨셉영상&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen></iframe>'">
+      <img src="https://img.youtube.com/vi/5uRlIWW_g5k/hqdefault.jpg" alt="컨셉영상">
+      <span class="play-btn">▶</span>
+    </div></div>
+    <p class="video-cap">▶ 컨셉영상</p>
+    <div class="shot has-video"><div class="video-thumb" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/xbkk2PbGYz8?autoplay=1&amp;rel=0&quot; title=&quot;시연영상&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen></iframe>'">
+      <img src="https://img.youtube.com/vi/xbkk2PbGYz8/hqdefault.jpg" alt="시연영상">
+      <span class="play-btn">▶</span>
+    </div></div>
+    <p class="video-cap">▶ 시연영상</p>
+    <ul class="checklist">
+      <li><span class="mark" style="background:#25C6CB;">✓</span><span><b>메뉴 대신 대화로</b> — &quot;이번 주 내가 승인할 반출 신청, 사유랑 같이 정리해줘&quot; 처럼 말로 요청합니다.</span></li>
+      <li><span class="mark" style="background:#25C6CB;">✓</span><span><b>내 권한 그대로</b> — AI도 내가 볼 수 있는 문서, 처리할 수 있는 결재만 다룹니다.</span></li>
+      <li><span class="mark" style="background:#25C6CB;">✓</span><span><b>승인은 사람이</b> — 승인·정책 적용·권한 회수는 사용자가 확인한 뒤에만 실행됩니다.</span></li>
+    </ul>
+    <a href="https://www.mcloudoc.com/mcloudoc/download/cloudoc_MCP_intro_kor.pdf" class="cta-btn" style="background:#fff;color:#1FA8AC;border:2px solid #1FA8AC;">[자료] cloudoc 커넥터 소개서 받기</a>
+    <a href="https://www.mcloudoc.com/mcloudoc2/cloudoc-connector.html" class="cta-btn" style="background:#fff;color:#1FA8AC;border:2px solid #1FA8AC;">[홈페이지] cloudoc 커넥터 더 알아보기</a>
+  </div>
 
-    <div style="margin-top:16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#25C6CB;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>메뉴 대신 대화로</b> — &quot;이번 주 내가 승인할 반출 신청, 사유랑 같이 정리해줘&quot; 처럼 말로 요청합니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#25C6CB;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>내 권한 그대로</b> — AI도 내가 볼 수 있는 문서, 처리할 수 있는 결재만 다룹니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style=""><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#25C6CB;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>승인은 사람이</b> — 승인·정책 적용·권한 회수는 사용자가 확인한 뒤에만 실행됩니다.</td>
-    </tr></table></div>
-<div style="height:8px;line-height:8px;font-size:1px;">&nbsp;</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#ffffff" style="text-align:center;background-color:#ffffff;padding:11px 20px;border-radius:10px;border:2px solid #1FA8AC;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="https://www.mcloudoc.com/mcloudoc/download/cloudoc_MCP_intro_kor.pdf" style="display:block;text-align:center;text-decoration:none;font-size:14px;font-weight:700;color:#1FA8AC;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">cloudoc 소개서 받기</a></td></tr></table>
-  </td></tr></table>
+  <div class="chapter" id="chapter-3">
+    <div class="chip-row">
+      <span class="chip-num" style="background:#13A081;">03</span>
+      <span class="chip-label" style="background:#E7F6F2;color:#008268;"><img src="https://i.postimg.cc/G3QbncwN/deep-mark-logo.png" alt="Deep mark" style="height:18px;vertical-align:middle;"></span>
+    </div>
+    <h2>파일명이 아니라 보안등급으로 — AI가 문서를 읽고 등급을 붙입니다</h2>
+    <p class="body-text">등급이 비어 있거나 낮게 붙은 문서는 반출 통제·DRM이 있어도 빠져나갑니다. <br>Deep mark는 문서 내용을 읽고 회사 기준대로 보안등급을 붙입니다.</p>
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="chapter-3"><tr><td align="left" style="padding:36px 28px;border-bottom:1px solid #F2F4F7;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:18px;"><tr>
-      <td style="width:30px;"><div style="width:30px;height:30px;border-radius:50%;background-color:#13A081;text-align:center;line-height:30px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:13px;font-weight:800;">03</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td bgcolor="#E7F6F2" style="border-radius:999px;background-color:#E7F6F2;color:#008268;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.03em;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><img src="https://i.postimg.cc/G3QbncwN/deep-mark-logo.png" alt="logo" height="18" style="height:18px;display:block;"></td>
-    </tr></table>
-    <h2 style="margin:0 0 12px;font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-0.01em;color:#101828;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">파일명이 아니라 보안등급으로 — AI가 문서를 읽고 등급을 붙입니다</h2>
-    <p style="font-size:14px;line-height:1.7;color:#475467;margin:0 0 20px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">등급이 비어 있거나 낮게 붙은 문서는 반출 통제·DRM이 있어도 빠져나갑니다. <br>Deep mark는 문서 내용을 읽고 회사 기준대로 보안등급을 붙입니다.</p>
+    <div class="shot has-video"><div class="video-thumb" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/l_w1RGyOD4M?autoplay=1&amp;rel=0&quot; title=&quot;컨셉영상&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen></iframe>'">
+      <img src="https://img.youtube.com/vi/l_w1RGyOD4M/hqdefault.jpg" alt="컨셉영상">
+      <span class="play-btn">▶</span>
+    </div></div>
+    <p class="video-cap">▶ 컨셉영상</p>
+    <div class="shot has-video"><div class="video-thumb" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/o_c7vdDuD-Y?autoplay=1&amp;rel=0&quot; title=&quot;시연영상&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen></iframe>'">
+      <img src="https://img.youtube.com/vi/o_c7vdDuD-Y/hqdefault.jpg" alt="시연영상">
+      <span class="play-btn">▶</span>
+    </div></div>
+    <p class="video-cap">▶ 시연영상</p>
+    <ul class="checklist">
+      <li><span class="mark" style="background:#13A081;">✓</span><span><b>내용으로 판정</b> — 파일명이 평범해도 내용 속 공정 조건·단가·개인정보를 찾아 근거와 함께 판정합니다.</span></li>
+      <li><span class="mark" style="background:#13A081;">✓</span><span><b>회사 기준 그대로</b> — 회사가 적은 등급 지침이 판정 기준이고, 업종별 샘플 지침으로 바로 시작합니다.</span></li>
+      <li><span class="mark" style="background:#13A081;">✓</span><span><b>애매한 것만 사람이</b> — 신뢰도가 높으면 자동 반영, 기준 미만인 문서만 담당자가 검수합니다.</span></li>
+      <li><span class="mark" style="background:#13A081;">✓</span><span><b>사내 서버에서 판정</b> — 문서를 외부 AI 서비스로 보내지 않고, N2SF C·S·O 기준도 지원합니다.</span></li>
+    </ul>
+    <a href="https://blog.naver.com/mcloudoc/224518450286" class="cta-btn" style="background:#fff;color:#008268;border:2px solid #008268;">[블로그] 문서 보안 등급, 아직도 사람이 붙이고 계신가요? AI가 회사 기준대로 분류하는 Deep mark(딥마크)</a>
+    <a href="https://nexknow.ai/product-deepmark.html" class="cta-btn" style="background:#fff;color:#008268;border:2px solid #008268;">[홈페이지] Deep mark 더 알아보기</a>
+  </div>
 
-    <div style="border-radius:12px;overflow:hidden;background-color:#000;margin-bottom:8px;"><a href="https://www.youtube.com/watch?v=l_w1RGyOD4M" style="display:block;text-decoration:none;"><img src="https://img.youtube.com/vi/l_w1RGyOD4M/hqdefault.jpg" alt="컨셉영상" width="584" style="width:100%;max-width:584px;display:block;"></a></div><p style="margin:0 0 16px;font-size:12px;color:#667085;text-align:center;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">▶ 컨셉영상 — 클릭하면 영상이 새 창에서 재생됩니다</p>
-    <div style="border-radius:12px;overflow:hidden;background-color:#000;margin-bottom:8px;"><a href="https://www.youtube.com/watch?v=o_c7vdDuD-Y" style="display:block;text-decoration:none;"><img src="https://img.youtube.com/vi/o_c7vdDuD-Y/hqdefault.jpg" alt="시연영상" width="584" style="width:100%;max-width:584px;display:block;"></a></div><p style="margin:0 0 16px;font-size:12px;color:#667085;text-align:center;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">▶ 시연영상 — 클릭하면 영상이 새 창에서 재생됩니다</p>
+  <div class="chapter" id="chapter-4">
+    <div class="chip-row">
+      <span class="chip-num" style="background:#2F89FC;">04</span>
+      <span class="chip-label" style="background:#E5F3FF;color:#1865C0;"><img src="https://i.postimg.cc/tTp8ZTDh/Deep-cue.png" alt="Deep cue" style="height:18px;vertical-align:middle;"></span>
+    </div>
+    <h2>단어 하나도, 문맥까지도 — 질문 한 번에 찾는 하이브리드 검색</h2>
+    <p class="body-text">업무 시간의 약 19%는 정보를 찾는 데 쓰입니다. Deep cue는 사내 문서·웹·클라우드 저장소를 질문 한 번에 찾고, 출처와 함께 답합니다.</p>
 
-    <div style="margin-top:16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#13A081;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>내용으로 판정</b> — 파일명이 평범해도 내용 속 공정 조건·단가·개인정보를 찾아 근거와 함께 판정합니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#13A081;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>회사 기준 그대로</b> — 회사가 적은 등급 지침이 판정 기준이고, 업종별 샘플 지침으로 바로 시작합니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#13A081;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>애매한 것만 사람이</b> — 신뢰도가 높으면 자동 반영, 기준 미만인 문서만 담당자가 검수합니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style=""><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#13A081;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>사내 서버에서 판정</b> — 문서를 외부 AI 서비스로 보내지 않고, N2SF C·S·O 기준도 지원합니다.</td>
-    </tr></table></div>
-<div style="height:8px;line-height:8px;font-size:1px;">&nbsp;</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#ffffff" style="text-align:center;background-color:#ffffff;padding:11px 20px;border-radius:10px;border:2px solid #008268;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="https://www.nexknow.ai/resources.html#download" style="display:block;text-align:center;text-decoration:none;font-size:14px;font-weight:700;color:#008268;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">Deep mark 소개서 받기</a></td></tr></table>
-  </td></tr></table>
+    <div class="shot has-video"><div class="video-thumb" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/Og67isUAGoU?autoplay=1&amp;rel=0&quot; title=&quot;컨셉영상&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen></iframe>'">
+      <img src="https://img.youtube.com/vi/Og67isUAGoU/hqdefault.jpg" alt="컨셉영상">
+      <span class="play-btn">▶</span>
+    </div></div>
+    <p class="video-cap">▶ 컨셉영상</p>
+    <div class="shot has-video"><div class="video-thumb" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/inu3V4WdJgQ?autoplay=1&amp;rel=0&quot; title=&quot;시연영상&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen></iframe>'">
+      <img src="https://img.youtube.com/vi/inu3V4WdJgQ/hqdefault.jpg" alt="시연영상">
+      <span class="play-btn">▶</span>
+    </div></div>
+    <p class="video-cap">▶ 시연영상</p>
+    <ul class="checklist">
+      <li><span class="mark" style="background:#2F89FC;">✓</span><span><b>하이브리드 검색</b> — &#39;물 안 빠짐&#39;으로 검색해도 &#39;배수 불량&#39; 가이드를 찾고, 모델명은 글자 그대로 정확히 찾습니다.</span></li>
+      <li><span class="mark" style="background:#2F89FC;">✓</span><span><b>열지 않아도 답이</b> — 찾은 사내 문서를 근거로 AI가 출처 번호와 함께 답합니다.</span></li>
+      <li><span class="mark" style="background:#2F89FC;">✓</span><span><b>MCP·웹 검색</b> — Google Drive 같은 업무 툴과 웹 정보까지 함께 찾아 하나의 답으로 정리합니다.</span></li>
+    </ul>
+    <a href="https://blog.naver.com/mcloudoc/224516943281" class="cta-btn" style="background:#fff;color:#2F89FC;border:2px solid #2F89FC;">[블로그] 문서중앙화 지식관리 Deep cue, 하이브리드 검색 MCP·스킬 업데이트</a>
+    <a href="https://deepcue.net/" class="cta-btn" style="background:#fff;color:#2F89FC;border:2px solid #2F89FC;">[홈페이지] Deep cue 더 알아보기</a>
+  </div>
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="chapter-4"><tr><td align="left" style="padding:36px 28px;border-bottom:1px solid #F2F4F7;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:18px;"><tr>
-      <td style="width:30px;"><div style="width:30px;height:30px;border-radius:50%;background-color:#2F89FC;text-align:center;line-height:30px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:13px;font-weight:800;">04</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td bgcolor="#E5F3FF" style="border-radius:999px;background-color:#E5F3FF;color:#1865C0;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.03em;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><img src="https://i.postimg.cc/tTp8ZTDh/Deep-cue.png" alt="logo" height="18" style="height:18px;display:block;"></td>
-    </tr></table>
-    <h2 style="margin:0 0 12px;font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-0.01em;color:#101828;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">단어 하나도, 문맥까지도 — 질문 한 번에 찾는 하이브리드 검색</h2>
-    <p style="font-size:14px;line-height:1.7;color:#475467;margin:0 0 20px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">업무 시간의 약 19%는 정보를 찾는 데 쓰입니다. Deep cue는 사내 문서·웹·클라우드 저장소를 질문 한 번에 찾고, 출처와 함께 답합니다.</p>
+  <div class="chapter" id="chapter-5">
+    <div class="chip-row">
+      <span class="chip-num" style="background:#7C5CFC;">05</span>
+      <span class="chip-label" style="background:#F0EDFF;color:#6C4CF0;"><img src="https://i.postimg.cc/DyNVj7yh/Asset-10.png" alt="Deep cowork" style="height:18px;vertical-align:middle;"></span>
+    </div>
+    <h2>목표만 말하면 결과물까지 — Agentic AI 워크스페이스 Deep cowork</h2>
+    <p class="body-text">찾는 일도, 고르는 일도, 결과물도 AI가 직접 수행하고 완성합니다. 업무 기준은 프로젝트에 담고, 쓸모 있는 답변은 Wiki문서함에 쌓아 다시 씁니다.</p>
 
-    <div style="border-radius:12px;overflow:hidden;background-color:#000;margin-bottom:8px;"><a href="https://www.youtube.com/watch?v=Og67isUAGoU" style="display:block;text-decoration:none;"><img src="https://img.youtube.com/vi/Og67isUAGoU/hqdefault.jpg" alt="컨셉영상" width="584" style="width:100%;max-width:584px;display:block;"></a></div><p style="margin:0 0 16px;font-size:12px;color:#667085;text-align:center;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">▶ 컨셉영상 — 클릭하면 영상이 새 창에서 재생됩니다</p>
-    <div style="border-radius:12px;overflow:hidden;background-color:#000;margin-bottom:8px;"><a href="https://www.youtube.com/watch?v=inu3V4WdJgQ" style="display:block;text-decoration:none;"><img src="https://img.youtube.com/vi/inu3V4WdJgQ/hqdefault.jpg" alt="시연영상" width="584" style="width:100%;max-width:584px;display:block;"></a></div><p style="margin:0 0 16px;font-size:12px;color:#667085;text-align:center;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">▶ 시연영상 — 클릭하면 영상이 새 창에서 재생됩니다</p>
+    <div class="shot has-video"><div class="video-thumb" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/DiZnD7fm98U?autoplay=1&amp;rel=0&quot; title=&quot;컨셉영상&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen></iframe>'">
+      <img src="https://img.youtube.com/vi/DiZnD7fm98U/hqdefault.jpg" alt="컨셉영상">
+      <span class="play-btn">▶</span>
+    </div></div>
+    <p class="video-cap">▶ 컨셉영상</p>
+    <div class="shot has-video"><div class="video-thumb" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/AUDTF7Bw97g?autoplay=1&amp;rel=0&quot; title=&quot;시연영상&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen></iframe>'">
+      <img src="https://img.youtube.com/vi/AUDTF7Bw97g/hqdefault.jpg" alt="시연영상">
+      <span class="play-btn">▶</span>
+    </div></div>
+    <p class="video-cap">▶ 시연영상</p>
+    <ul class="checklist">
+      <li><span class="mark" style="background:#7C5CFC;">✓</span><span><b>범용 프로젝트</b> — 지침·스킬·커넥터(MCP)를 담아 두면, 담당자가 바뀌어도 같은 기준의 결과물이 나옵니다.</span></li>
+      <li><span class="mark" style="background:#7C5CFC;">✓</span><span><b>LLM Wiki 프로젝트</b> — 규정·회의록 같은 자료를 AI가 위키로 정리하고, 질문에 위키 근거와 원본 출처를 달아 답합니다.</span></li>
+      <li><span class="mark" style="background:#7C5CFC;">✓</span><span><b>Wiki문서함</b> — 유용한 답변은 지식축적초안으로 남고, 승인되면 팀 지식으로 쌓여 다음 질문에 바로 쓰입니다.</span></li>
+    </ul>
+    <a href="https://deepcowork.ai/" class="cta-btn" style="background:#fff;color:#6C4CF0;border:2px solid #6C4CF0;">[홈페이지] Deep cowork 더 알아보기</a>
+  </div>
 
-    <div style="margin-top:16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#2F89FC;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>하이브리드 검색</b> — &#39;물 안 빠짐&#39;으로 검색해도 &#39;배수 불량&#39; 가이드를 찾고, 모델명은 글자 그대로 정확히 찾습니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#2F89FC;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>열지 않아도 답이</b> — 찾은 사내 문서를 근거로 AI가 출처 번호와 함께 답합니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style=""><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#2F89FC;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>MCP·웹 검색</b> — Google Drive 같은 업무 툴과 웹 정보까지 함께 찾아 하나의 답으로 정리합니다.</td>
-    </tr></table></div>
-<div style="height:8px;line-height:8px;font-size:1px;">&nbsp;</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#ffffff" style="text-align:center;background-color:#ffffff;padding:11px 20px;border-radius:10px;border:2px solid #2F89FC;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="https://www.nexknow.ai/resources.html#download" style="display:block;text-align:center;text-decoration:none;font-size:14px;font-weight:700;color:#2F89FC;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">Deep cue 소개서 받기</a></td></tr></table>
-  </td></tr></table>
+  <div class="chapter" id="chapter-6">
+    <div class="chip-row">
+      <span class="chip-num" style="background:#25C6CB;">06</span>
+      <span class="chip-label" style="background:#E0F7F8;color:#1A8A8D;"><img src="https://i.postimg.cc/bYFWLw6D/backupdoc.png" alt="backupdoc" style="height:18px;vertical-align:middle;"></span>
+    </div>
+    <h2>랜섬웨어는 백업부터 노립니다 — 복구까지 되는 백업을 준비하세요</h2>
+    <p class="body-text">올해 상반기 랜섬웨어 피해 신고는 1년 새 <b>77%</b> 늘었고, 피해 기업 열 곳 중 네 곳 가까이는 <b>백업까지 잃었습니다</b>(KISA 2026 상반기). 백업은 &#39;있는지&#39;보다 &#39;복구되는지&#39;가 중요합니다.</p>
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="chapter-5"><tr><td align="left" style="padding:36px 28px;border-bottom:1px solid #F2F4F7;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:18px;"><tr>
-      <td style="width:30px;"><div style="width:30px;height:30px;border-radius:50%;background-color:#7C5CFC;text-align:center;line-height:30px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:13px;font-weight:800;">05</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td bgcolor="#F0EDFF" style="border-radius:999px;background-color:#F0EDFF;color:#6C4CF0;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.03em;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><img src="https://i.postimg.cc/DyNVj7yh/Asset-10.png" alt="logo" height="18" style="height:18px;display:block;"></td>
-    </tr></table>
-    <h2 style="margin:0 0 12px;font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-0.01em;color:#101828;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">목표만 말하면 결과물까지 — Agentic AI 워크스페이스 Deep cowork</h2>
-    <p style="font-size:14px;line-height:1.7;color:#475467;margin:0 0 20px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">찾는 일도, 고르는 일도, 결과물도 AI가 직접 수행하고 완성합니다. 업무 기준은 프로젝트에 담고, 쓸모 있는 답변은 Wiki문서함에 쌓아 다시 씁니다.</p>
+    <div class="shot has-video"><div class="video-thumb" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/btnBVlmxT2Q?autoplay=1&amp;rel=0&quot; title=&quot;&quot; allow=&quot;autoplay; encrypted-media; fullscreen&quot; allowfullscreen></iframe>'">
+      <img src="https://img.youtube.com/vi/btnBVlmxT2Q/hqdefault.jpg" alt="">
+      <span class="play-btn">▶</span>
+    </div></div>
+    <ul class="checklist">
+      <li><span class="mark" style="background:#25C6CB;">✓</span><span><b>증분 백업 &amp; 스토리지 스냅샷</b> — 변경분만 저장하고 시점별 스냅샷을 남겨, 감염 전 시점으로 되돌립니다.</span></li>
+      <li><span class="mark" style="background:#25C6CB;">✓</span><span><b>다중 분산 백업</b> — 이중·삼중으로 나눠 보관해 한 곳이 무너져도 데이터가 남습니다.</span></li>
+      <li><span class="mark" style="background:#25C6CB;">✓</span><span><b>백업 배송 서비스(Backup Delivery)</b> — 재난이 나면 필요한 데이터만 신속하게 배송받아 바로 업무에 복귀합니다.</span></li>
+    </ul>
+    <a href="https://mcloudoc.com/mcloudoc/download/backupdoc_whitepaper.pdf" class="cta-btn" style="background:#fff;color:#1FA8AC;border:2px solid #1FA8AC;">[자료] 2026 백업독 백서 보기</a>
+    <a href="https://www.mcloudoc.com/mcloudoc2/backupdoc.html" class="cta-btn" style="background:#fff;color:#1FA8AC;border:2px solid #1FA8AC;">[홈페이지] backupdoc 자세히 보기</a>
+  </div>
 
-    <div style="border-radius:12px;overflow:hidden;background-color:#000;margin-bottom:8px;"><a href="https://www.youtube.com/watch?v=DiZnD7fm98U" style="display:block;text-decoration:none;"><img src="https://img.youtube.com/vi/DiZnD7fm98U/hqdefault.jpg" alt="컨셉영상" width="584" style="width:100%;max-width:584px;display:block;"></a></div><p style="margin:0 0 16px;font-size:12px;color:#667085;text-align:center;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">▶ 컨셉영상 — 클릭하면 영상이 새 창에서 재생됩니다</p>
-    <div style="border-radius:12px;overflow:hidden;background-color:#000;margin-bottom:8px;"><a href="https://www.youtube.com/watch?v=AUDTF7Bw97g" style="display:block;text-decoration:none;"><img src="https://img.youtube.com/vi/AUDTF7Bw97g/hqdefault.jpg" alt="시연영상" width="584" style="width:100%;max-width:584px;display:block;"></a></div><p style="margin:0 0 16px;font-size:12px;color:#667085;text-align:center;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">▶ 시연영상 — 클릭하면 영상이 새 창에서 재생됩니다</p>
+  <div class="banners">
+    <a href="https://mcloudoc.com/mcloudoc/download/DeepMark_intro_kor.pdf" class="banner-link"><img src="https://i.postimg.cc/wjt6Fr5C/Deep-mark.jpg" alt="Deep mark 소개서 배너"></a>
+    <a href="https://deepcowork.ai/download/deepcowork_intro_kor.pdf" class="banner-link"><img src="https://i.postimg.cc/431sWDqd/Deep-cwork-baeneo.jpg" alt="Deep cowork 소개서 배너"></a>
+    <a href="https://www.mcloudoc.com/mcloudoc/download/deepcue_intro_kor.pdf" class="banner-link"><img src="https://i.postimg.cc/Zn3dN7C0/jemog-eul-iblyeoghaejuseyo-2026-06-18T131712-990.jpg" alt="Deep cue 소개서 배너"></a>
+  </div>
 
-    <div style="margin-top:16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#7C5CFC;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>범용 프로젝트</b> — 지침·스킬·커넥터(MCP)를 담아 두면, 담당자가 바뀌어도 같은 기준의 결과물이 나옵니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#7C5CFC;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>LLM Wiki 프로젝트</b> — 규정·회의록 같은 자료를 AI가 위키로 정리하고, 질문에 위키 근거와 원본 출처를 달아 답합니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style=""><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#7C5CFC;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>Wiki문서함</b> — 유용한 답변은 지식축적초안으로 남고, 승인되면 팀 지식으로 쌓여 다음 질문에 바로 쓰입니다.</td>
-    </tr></table></div>
-<div style="height:8px;line-height:8px;font-size:1px;">&nbsp;</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#ffffff" style="text-align:center;background-color:#ffffff;padding:11px 20px;border-radius:10px;border:2px solid #6C4CF0;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="#" style="display:block;text-align:center;text-decoration:none;font-size:14px;font-weight:700;color:#6C4CF0;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">더 알아보기</a></td></tr></table>
-  </td></tr></table>
+</div>
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" id="chapter-6"><tr><td align="left" style="padding:36px 28px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:18px;"><tr>
-      <td style="width:30px;"><div style="width:30px;height:30px;border-radius:50%;background-color:#25C6CB;text-align:center;line-height:30px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:13px;font-weight:800;">06</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td bgcolor="#E0F7F8" style="border-radius:999px;background-color:#E0F7F8;color:#1A8A8D;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.03em;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><img src="https://i.postimg.cc/bYFWLw6D/backupdoc.png" alt="logo" height="18" style="height:18px;display:block;"></td>
-    </tr></table>
-    <h2 style="margin:0 0 12px;font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-0.01em;color:#101828;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">랜섬웨어는 백업부터 노립니다 — 복구까지 되는 백업을 준비하세요</h2>
-    <p style="font-size:14px;line-height:1.7;color:#475467;margin:0 0 20px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">올해 상반기 랜섬웨어 피해 신고는 1년 새 <b>77%</b> 늘었고, 피해 기업 열 곳 중 네 곳 가까이는 <b>백업까지 잃었습니다</b>(KISA 2026 상반기). 백업은 &#39;있는지&#39;보다 &#39;복구되는지&#39;가 중요합니다.</p>
+<div id="lightbox" class="lightbox-overlay" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+</div>
 
-    <div style="border-radius:12px;overflow:hidden;background-color:#000;margin-bottom:8px;"><a href="https://www.youtube.com/watch?v=btnBVlmxT2Q" style="display:block;text-decoration:none;"><img src="https://img.youtube.com/vi/btnBVlmxT2Q/hqdefault.jpg" alt="백업이 없으면, 복구도 없습니다" width="584" style="width:100%;max-width:584px;display:block;"></a></div><p style="margin:0 0 16px;font-size:12px;color:#667085;text-align:center;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">▶ 백업이 없으면, 복구도 없습니다 — 클릭하면 영상이 새 창에서 재생됩니다</p>
+<script>
+  function openLightbox(src, alt){
+    var ov = document.getElementById('lightbox');
+    var img = document.getElementById('lightbox-img');
+    if (!ov || !img) return;
+    img.src = src;
+    img.alt = alt || '';
+    ov.classList.add('open');
+  }
+  function closeLightbox(){
+    var ov = document.getElementById('lightbox');
+    if (ov) ov.classList.remove('open');
+  }
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLightbox(); });
+</script>
 
-    <div style="margin-top:16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#25C6CB;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>증분 백업 &amp; 스토리지 스냅샷</b> — 변경분만 저장하고 시점별 스냅샷을 남겨, 감염 전 시점으로 되돌립니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;"><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#25C6CB;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>다중 분산 백업</b> — 이중·삼중으로 나눠 보관해 한 곳이 무너져도 데이터가 남습니다.</td>
-    </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style=""><tr>
-      <td valign="top" style="width:18px;vertical-align:top;padding-top:3px;"><div style="width:18px;height:18px;border-radius:50%;background-color:#25C6CB;text-align:center;line-height:18px;color:#ffffff;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;font-size:11px;font-weight:800;">✓</div></td>
-      <td style="width:10px;line-height:1px;font-size:1px;">&nbsp;</td>
-      <td valign="top" style="vertical-align:top;font-size:14px;line-height:1.6;color:#344054;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><b>백업 배송 서비스(Backup Delivery)</b> — 재난이 나면 필요한 데이터만 신속하게 배송받아 바로 업무에 복귀합니다.</td>
-    </tr></table></div>
-<div style="height:8px;line-height:8px;font-size:1px;">&nbsp;</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#ffffff" style="text-align:center;background-color:#ffffff;padding:11px 20px;border-radius:10px;border:2px solid #1FA8AC;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="https://www.mcloudoc.com/mcloudoc2/resources.html#download" style="display:block;text-align:center;text-decoration:none;font-size:14px;font-weight:700;color:#1FA8AC;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">랜섬웨어 방지 가이드 받기</a></td></tr></table>
-<div style="height:8px;line-height:8px;font-size:1px;">&nbsp;</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#ffffff" style="text-align:center;background-color:#ffffff;padding:11px 20px;border-radius:10px;border:2px solid #1FA8AC;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;"><a href="https://www.mcloudoc.com/mcloudoc2/backupdoc.html" style="display:block;text-align:center;text-decoration:none;font-size:14px;font-weight:700;color:#1FA8AC;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">backupdoc 자세히 보기</a></td></tr></table>
-  </td></tr></table>
-
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="left" style="padding:8px 28px 32px;font-family:'Malgun Gothic','Apple SD Gothic Neo',Arial,sans-serif;">
-    <div style="margin-bottom:14px;"><a href="https://mcloudoc.com/mcloudoc/download/DeepMark_intro_kor.pdf" style="display:block;"><img src="https://i.postimg.cc/wjt6Fr5C/Deep-mark.jpg" alt="Deep mark 소개서 배너" width="584" style="width:100%;max-width:584px;border-radius:12px;display:block;"></a></div>
-    <div style="margin-bottom:14px;"><a href="https://deepcowork.ai/download/deepcowork_intro_kor.pdf" style="display:block;"><img src="https://i.postimg.cc/431sWDqd/Deep-cwork-baeneo.jpg" alt="Deep cowork 소개서 배너" width="584" style="width:100%;max-width:584px;border-radius:12px;display:block;"></a></div>
-    <div style=""><a href="https://www.mcloudoc.com/mcloudoc/download/deepcue_intro_kor.pdf" style="display:block;"><img src="https://i.postimg.cc/Zn3dN7C0/jemog-eul-iblyeoghaejuseyo-2026-06-18T131712-990.jpg" alt="Deep cue 소개서 배너" width="584" style="width:100%;max-width:584px;border-radius:12px;display:block;"></a></div>
-  </td></tr></table>
-
-</td></tr></table>
-</td></tr></table>
+</body>
+</html>
